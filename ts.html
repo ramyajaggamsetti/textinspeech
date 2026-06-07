@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEXT TO SPEECH</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,Segoe UI,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:LIGHTGRAY;
+}
+
+.container{
+    width:min(95%,900px);
+    height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:40px 0;
+}
+
+.title{
+    font-size:36px;
+    font-weight:700;
+    color:RED;
+    margin-bottom:12px;
+    text-align:center;
+}
+
+.caption{
+    font-size:16px;
+    color:#64748b;
+    margin-bottom:24px;
+    line-height:1.5;
+    text-align:center;
+}
+
+textarea{
+    width:100%;
+    flex:1;
+    min-height:300px;
+    resize:none;
+    border:2px solid black;
+    outline:bold;
+    padding:24px;
+    font-size: 30px;
+    line-height:1.6;
+    color:#1e293b;
+    background:white;
+    border-radius:24px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+textarea::placeholder{
+    color:black;
+}
+
+button{
+    margin-top:20px;
+    padding:14px 36px;
+    border:none;
+    border-radius:999px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,#001f3f,#003d7a);
+    box-shadow:0 10px 25px rgba(0,31,63,.25);
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(135deg,#003d7a,#005fa3);
+}
+
+button:active{
+    transform:translateY(1px);
+}
+
+.footer{
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid #e2e8f0;
+    font-size:13px;
+    color:Black;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">TEXT CONVERT TO SPEECH</h1>
+    <p class="caption">FRINEDLY SPEECH CONVERSION</p>
+    <textarea id="text" placeholder="Type something here..."></textarea>
+    <button id="playBtn">▶ PLAY THE SPEECH</button>
+    <footer class="footer">© 2006 Text To Speech by J.RAMYA. All rights reserved.</footer>
+</div>
+
+<script>
+const textarea = document.getElementById("text");
+const playBtn = document.getElementById("playBtn");
+
+let speaking = false;
+
+function stopSpeech() {
+    speechSynthesis.cancel();
+    speaking = false;
+    playBtn.textContent = "▶ Play";
+}
+
+playBtn.addEventListener("click", () => {
+    if (speaking) {
+        stopSpeech();
+        return;
+    }
+
+    const text = textarea.value.trim();
+
+    if (!text) return;
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.onstart = () => {
+        speaking = true;
+        playBtn.textContent = "■ Stop";
+    };
+
+    utterance.onend = () => {
+        speaking = false;
+        playBtn.textContent = "▶ Play";
+    };
+
+    utterance.onerror = () => {
+        speaking = false;
+        playBtn.textContent = "▶ Play";
+    };
+
+    speechSynthesis.speak(utterance);
+});
+
+textarea.addEventListener("input", () => {
+    if (speaking) {
+        stopSpeech();
+    }
+});
+</script>
+
+</body>
+</html>
